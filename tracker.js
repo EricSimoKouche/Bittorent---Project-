@@ -36,7 +36,9 @@ function udpSend (socket, message, rawUrl, callback=()=>{}) {
 }
 
 function respType (resp) {
-
+    const action = resp.readUInt32BE(0);
+    if (action === 0) return 'connect';
+    if (action === 1) return 'announce';
 }
 // 1. this module will help us to create a random number for our buffer
 const crypto = require('crypto');
@@ -119,4 +121,3 @@ function parseAnnounceResp (resp) {
         })
     }
 }
-
